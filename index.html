@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles/normalize.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <div id="weather-app" class="weather-app" data-theme="blue">
+        <div id="errorContainer" hidden></div>
+        <div id="loader"></div>
+        <div class="container">
+          <div
+            id="theme-toggle"
+            class="theme-toggle text-right"
+            role="group"
+            aria-label="Theme switcher"
+          >
+            <div>
+              <button
+                type="button"
+                class="theme-toggle__btn"
+                aria-pressed="true"
+                data-theme="pink"
+              >
+                <span class="theme-toggle__icon"></span>
+                <span class="theme-toggle__label">Pink</span>
+              </button>
+              <button
+                type="button"
+                class="theme-toggle__btn"
+                aria-pressed="false"
+                data-theme="blue"
+              >
+                <span class="theme-toggle__icon"></span>
+                <span class="theme-toggle__label">Blue</span>
+              </button>
+            </div>
+          </div>
+          <!-- --------------------------------- -->
+          <div class="spacer"></div>
+          <!-- --------------------------------- -->
+          <section class="header">
+            <h1 id="cityName"></h1>
+            <p id="dateText" class="header__date-text"></p>
+          </section>
+          <!-- --------------------------------- -->
+          <div class="spacer"></div>
+          <!-- --------------------------------- -->
+          <section class="search__container">
+            <div class="flex position-relative">
+              <span class="search__icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-search-icon lucide-search"
+                >
+                  <path d="m21 21-4.34-4.34" />
+                  <circle cx="11" cy="11" r="8" />
+                </svg>
+              </span>
+              <input
+                id="searchInput"
+                type="search"
+                name="search"
+                placeholder="Search for a city"
+                aria-label="Type a city name"
+                value=""
+                aria-expanded="false"
+                autocomplete="off"
+                aria-controls="searchResults"
+              />
+              <label for="searchInput" class="sr-only">Type a city name</label>
+              <ul
+                id="searchResults"
+                role="listbox"
+                class="search-results"
+                hidden
+              ></ul>
+            </div>
+          </section>
+          <!-- --------------------------------- -->
+          <div class="spacer"></div>
+          <!-- --------------------------------- -->
+          <section id="cityWeatherResult">
+            <div id="currentContainer" class="current" hidden>
+              <div class="flex flex-wrap">
+                <div class="flex-equal-grow flex flex-center-horizontally">
+                  <img id="currentIcon" src="" alt="" />
+                </div>
+                <div class="current__info flex-equal-grow">
+                  <div id="currentTemp" class="current__temp"></div>
+                  <div id="currentDesc" class="current__desc text-nowrap"></div>
+                </div>
+              </div>
+              <div class="flex gap-20 flex-wrap">
+                <div class="panel flex-equal-grow hignest text-center">
+                  <div>
+                    High &nbsp;<span
+                      id="highestValue"
+                      class="bold text-nowrap"
+                    ></span>
+                  </div>
+                </div>
+                <div class="panel flex-equal-grow lowest text-center">
+                  <div>
+                    Low &nbsp;<span
+                      id="lowestValue"
+                      class="bold text-nowrap"
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- --------------------------------- -->
+            <div class="spacer"></div>
+            <!-- --------------------------------- -->
+            <div id="hourly-forecast__container" class="panel" hidden>
+              <h2 class="panel__title">Hourly Forecast</h2>
+              <div id="todayHourlyForecast" class="flex flex-wrap"></div>
+            </div>
+            <!-- --------------------------------- -->
+            <div class="spacer"></div>
+            <!-- --------------------------------- -->
+            <div id="restDaysForecastContainer" class="panel" hidden>
+              <h2 class="panel__title">4-Day Forecast</h2>
+              <div
+                id="restDaysForecast"
+                class="restDayForecast flex flex-wrap"
+              ></div>
+            </div>
+          </section>
+          <!-- --------------------------------- -->
+          <div class="spacer"></div>
+          <div class="spacer"></div>
+          <div class="spacer"></div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>
